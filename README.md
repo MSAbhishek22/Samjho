@@ -236,6 +236,4 @@ _This isn't just a tool. It's a **promise** — that next time you understand so
 
 <br>
 
-**[🚀 Try the Live Demo](#)** · **[📹 Watch the Video](#)**
-
 </div>
