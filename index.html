@@ -239,6 +239,9 @@
   h2{ font-family:var(--f-display); font-weight:500; font-size:clamp(1.9rem, 4.2vw, 3.1rem); line-height:1.12; letter-spacing:-0.015em; }
   h2 em{ font-style:italic; color:var(--olive-dark); font-weight:500; }
   .section-head p{ margin-top:20px; font-size:1.05rem; color:var(--brown-soft); line-height:1.65; }
+  .limits-list{ max-width:680px; display:flex; flex-direction:column; gap:14px; }
+  .limits-list li{ list-style:none; font-size:1.02rem; color:var(--brown-soft); line-height:1.6; padding-left:18px; border-left:3px solid var(--terracotta); }
+  .limits-list li strong{ color:var(--brown); }
 
   .insight{ background:var(--cream-deep); }
   .insight-line{ font-family:var(--f-accent); font-style:italic; font-size:clamp(1.5rem, 3.6vw, 2.6rem); line-height:1.4; max-width:900px; color:var(--brown); }
@@ -486,6 +489,31 @@
       <p data-i18n="progress.p">Every topic's status is visible — built on proof, not guesswork.</p>
     </div>
     <div class="progress-grid" id="progressGrid"></div>
+  </div>
+</section>
+
+<section id="judging">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">JUDGING?</span>
+      <h2>No account, nothing to install — <em>run the loop.</em></h2>
+      <p>The four steps above are the whole product, live on this page. Pick a topic and a world, read the analogy Samjho builds from it, then teach it back — by voice or by typing — and watch the gap check answer. That is the entire walk; there is no sign-up hiding anywhere behind it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">HONEST LIMITS</span>
+      <h2>What Samjho <em>can't</em> do — said plainly.</h2>
+    </div>
+    <ul class="limits-list reveal">
+      <li><strong>Answers need the key.</strong> Explanations and teach-back scoring come from Groq (Llama 3.3 70B) through this site's own /api. If that key is missing or out of quota, the loop cannot answer — nothing is faked offline.</li>
+      <li><strong>Voice depends on your browser.</strong> Speaking uses the browser's Web Speech API — it works in Chrome; where a browser doesn't offer it, you type your teach-back instead.</li>
+      <li><strong>Progress stays on this device.</strong> Mastery is stored in this browser only. There is no account and nothing syncs — clear the browser data and the record goes with it.</li>
+      <li><strong>Five languages, for now.</strong> English, Hindi, Tamil, Bengali and Marathi. The analogies are generated per topic, so an unusual topic can get a thinner analogy than a common one.</li>
+    </ul>
   </div>
 </section>
 
