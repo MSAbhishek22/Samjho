@@ -513,7 +513,83 @@
       <li><strong>Voice depends on your browser.</strong> Speaking uses the browser's Web Speech API — it works in Chrome; where a browser doesn't offer it, you type your teach-back instead.</li>
       <li><strong>Progress stays on this device.</strong> Mastery is stored in this browser only. There is no account and nothing syncs — clear the browser data and the record goes with it.</li>
       <li><strong>Five languages, for now.</strong> English, Hindi, Tamil, Bengali and Marathi. The analogies are generated per topic, so an unusual topic can get a thinner analogy than a common one.</li>
+      <li><strong>Nothing is kept between visits.</strong> A loop session lives in this page's memory only — refresh the page and it is gone. The four progress cards above are examples that ship with the page, in all five languages — not a record of your sessions. The only thing stored on this device is your language choice.</li>
     </ul>
+  </div>
+</section>
+
+<style>
+  .wp-walk{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .wp-plate{ background:var(--cream-soft); border:1.4px solid var(--line); border-radius:22px; padding:18px; margin:0; }
+  .wp-plate img{ width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line); }
+  .wp-plate figcaption{ margin-top:14px; font-size:.98rem; line-height:1.6; color:var(--brown-soft); }
+  .wp-plate figcaption strong{ color:var(--brown); }
+  .wp-note{ margin-top:28px; max-width:680px; font-family:var(--f-mono); font-size:.78rem; line-height:1.7; color:var(--brown-faint); }
+  .wp-cols{ margin-top:64px; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .wp-col{ border-left:3px solid var(--terracotta); padding-left:18px; }
+  .wp-col h3{ font-family:var(--f-display); font-weight:500; font-size:1.3rem; color:var(--brown); margin-bottom:12px; }
+  .wp-col p{ font-size:1rem; line-height:1.65; color:var(--brown-soft); }
+  @media (max-width:820px){ .wp-walk{ grid-template-columns:1fr; } .wp-cols{ grid-template-columns:1fr; } }
+</style>
+
+<section id="walk">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">ONE CONCEPT, WALKED</span>
+      <h2>Newton's Third Law, taken <em>through the loop.</em></h2>
+      <p>One session, driven on this page's own build — the topic the demo opens with, explained through cricket. Two of the loop's screens are the tutor's to write: the explanation and the verdict are generated live, per session. What is pictured here is the loop itself, exactly as it ships.</p>
+    </div>
+    <div class="wp-walk">
+      <figure class="wp-plate reveal">
+        <img src="walk/01-topic-and-world.jpg" alt="Step 1 of the Samjho loop: the topic Newton's Third Law, with the Cricket world selected" loading="lazy">
+        <figcaption><strong>The hard thing arrives as one line.</strong> A topic, and one of four worlds to explain it through — cricket, farming, gaming or movies. Nothing else is asked.</figcaption>
+      </figure>
+      <figure class="wp-plate reveal">
+        <img src="walk/02-crafting.jpg" alt="Step 2 of the Samjho loop: Samjho is crafting your analogy" loading="lazy">
+        <figcaption><strong>The explanation is written fresh, never fetched.</strong> This plate catches the request mid-flight. The shipped prompt caps the answer at 90 words, in the student's own language — and ends by handing the topic back: now you explain it.</figcaption>
+      </figure>
+      <figure class="wp-plate reveal">
+        <img src="walk/03-no-answer-no-verdict.jpg" alt="Step 4 of the Samjho loop with no teach-back given: it asks for the explanation first" loading="lazy">
+        <figcaption><strong>No teach-back, no verdict.</strong> Skip the explaining-back and this is the screen you get. The loop will not judge an answer that was never given.</figcaption>
+      </figure>
+      <figure class="wp-plate reveal">
+        <img src="walk/04-progress-board.jpg" alt="The Samjho progress board: four topics, two mastered and two in progress" loading="lazy">
+        <figcaption><strong>Every topic accounted for.</strong> The board the loop reports to — four example topics ship with the page, two mastered, two still on their way. The limits above say plainly that these are examples, not your record.</figcaption>
+      </figure>
+    </div>
+    <p class="wp-note reveal">How this walk was made: the shipped build was driven on a local mirror on 2 December 2026, its own /api calls proxied to the live backend. The sandbox could not complete a backend call — the function answers a test request in under two seconds, but its POST answers stall through the sandbox's proxy — so no generated explanation or verdict is pictured. Samjho writes both fresh per session; printing an invented one would be staging. The project's own audit of live runs is counted in Results below.</p>
+  </div>
+</section>
+
+<section id="results">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">RESULTS, COUNTED</span>
+      <h2>Counted from the build itself, <em>not the brochure.</em></h2>
+      <p>Every number below was counted out of the shipped files — this page, its two /api functions and the repo's own audit report — on 2 December 2026. Where a number is the project's own record rather than a fresh count, it says so.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat reveal"><div class="num">5 &times; 75</div><div class="label">LANGUAGES &times; TRANSLATED STRINGS EACH — COUNTED LEAF BY LEAF IN THE SHIPPED DICTIONARIES; NO LANGUAGE IS A STUB</div></div>
+      <div class="stat reveal"><div class="num">4 + 4</div><div class="label">ANALOGY WORLDS (CRICKET, FARMING, GAMING, MOVIES) + LOOP STEPS (EXPLAIN &rarr; TEACH-BACK &rarr; GAP &rarr; MASTERY)</div></div>
+      <div class="stat reveal"><div class="num">3</div><div class="label">PROMPTS BEHIND 2 ENDPOINTS — /api/explain WRITES AND RE-WRITES; /api/evaluate SCORES; BOTH RUN GROQ'S LLAMA 3.3 70B</div></div>
+      <div class="stat reveal"><div class="num">90 / 65</div><div class="label">WORD CAPS WRITTEN INTO THE SHIPPED PROMPTS — EXPLANATION &le; 90 WORDS, RE-TEACH &le; 65, AND THE RE-TEACH MUST CHANGE WORLDS</div></div>
+      <div class="stat reveal"><div class="num">2</div><div class="label">RE-TEACH ATTEMPTS BEFORE THE LOOP STOPS AND OFFERS ANOTHER WORLD — THE CAP SITS IN THE PAGE'S OWN CODE</div></div>
+      <div class="stat reveal"><div class="num">4</div><div class="label">FIELDS IN EVERY VERDICT — UNDERSTOOD, THE PARTS THAT WERE RIGHT, THE PART MISSED OR WRONG, ONE ENCOURAGEMENT LINE</div></div>
+    </div>
+    <div class="wp-cols">
+      <div class="wp-col reveal">
+        <h3>The repo's own audit</h3>
+        <p>An audit report ships in the repo: 20 of 20 checks passed, including live explanation runs in all 5 languages &times; 4 worlds, and evaluation of both a correct and an incomplete teach-back. The longest explanation it observed was 56 words, under the 90-word cap. That is the project's own record from its audit — this pass could not re-run the backend from its sandbox, and says so in the walk note above rather than borrowing the number silently.</p>
+      </div>
+      <div class="wp-col reveal">
+        <h3>How the AI is used — and what it isn't</h3>
+        <p>The model does three jobs: it writes the analogy, it scores your teach-back, and when a gap is found it writes the re-teach from a different world. Everything else is this page — the five language dictionaries ship inside it, voice in and out runs on your browser's own speech tools, and the loop's steps are plain page code. If the model cannot be reached, the loop shows an error and stops. There is no canned answer behind it: the old keyword matcher was removed from the code entirely.</p>
+      </div>
+      <div class="wp-col reveal">
+        <h3>What leaves this device</h3>
+        <p>Two things, both to this site's own /api and on to Groq: the topic you type, and the teach-back you speak or type. Nothing else is sent anywhere. The page makes exactly two fetch calls, both to its own /api, carries no analytics script, and stores exactly one thing on the device — your language choice. There is no account and no sign-up form.</p>
+      </div>
+    </div>
   </div>
 </section>
 
